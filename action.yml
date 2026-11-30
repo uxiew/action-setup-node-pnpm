@@ -112,7 +112,7 @@ runs:
     # - no support for cache
     #   (that's provided by setup-node)
     - name: 'Install pnpm'
-      uses: pnpm/action-setup@v4
+      uses: pnpm/action-setup@v5
       with:
         version: ${{ steps.resolved-pnpm.outputs.version }}
         run_install: false
@@ -131,13 +131,14 @@ runs:
     #     Note also that volta's action does not have formal support for pnpm, nor its cache.
     # - does not install pnpm
     - name: 'Setup node and the cache for pnpm'
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@v5
       with:
         cache: 'pnpm'
         # If specified, takes precedence over node-version-file
         node-version: ${{ inputs.node-version }}
-        # Default node version read from package.json, but can be changed by passing in inputs.node-version-file
-        node-version-file: ${{ inputs.node-version-file }}
+        # Default node version read from package.json, but can be changed by passing in inputs.node-version-file.
+        # Only passed when node-version is empty, so setup-node doesn't warn about both being set.
+        node-version-file: ${{ inputs.node-version == '' && inputs.node-version-file || '' }}
         registry-url: ${{ inputs.registry-url }}
 
     # It's only efficient to install dependencies
